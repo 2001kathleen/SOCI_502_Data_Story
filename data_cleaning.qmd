@@ -256,22 +256,21 @@ df_type
 
 # Now, policy area
 
-#df_policy_area <-
-  #rename(df_policy_area,
-         #area_DEB = DEB,
-         #area_ENV = ENV,
-         #area_EXT = EXT,
-         #area_FIN = FIN,
-         #area_FP = FP,
-         #area_INS = INS,
-         #area_LAB = LAB,
-         #area_OTH = OTH,
-         #area_POV = POV,
-         #area_PRI = PRI,
-         #area_RTP = RTP,
-         #area_SOE = SOE,
-         #area_SP = SP
-         #)
+df_policy_area <-
+  rename(df_policy_area,
+         area_DEB = DEB,
+         area_ENV = ENV,
+         area_EXT = EXT,
+         area_FIN = FIN,
+         area_FP = FP,
+         area_INS = INS,
+         area_LAB = LAB,
+         area_OTH = OTH,
+         area_POV = POV,
+         area_PRI = PRI,
+         area_RTP = RTP,
+         area_SOE = SOE,
+         area_SP = SP)
 
 df_policy_area
 ```

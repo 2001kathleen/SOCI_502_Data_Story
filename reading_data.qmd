@@ -45,3 +45,37 @@ I haven't yet decided to which colonization dataset I'll use. I was originally g
 ## Combining different data sets
 
 I'm hoping that once I clean my data separately, it shouldn't be too much work to combine them. I plan to attach the conditionality dataset onto the quota dataset using some sort of mutate function. The biggest issue I can foresee is that there are countries in the quota dataset who are not present in the conditionalities dataset because they don't have loans. This might be challenging as they will have missing values. I should be able to fix this by changing all missing values in those columns to 0 (for no loan).
+
+## Summary of what I have to do
+
+To clean the IMF quota dataset:
+
+- ensure no column names are listed as values
+
+- remove unnecessary columns
+
+- test to ensure all variables and names of countries make sense
+
+To clean the IMF conditionality dataset:
+
+- remove unnecessary columns
+
+- use some type of sorting function to count the number of each type of condition for each country
+
+- create a new data frame with this info
+
+To clean the colonization data:
+
+- find a data set that works, or
+
+- adapt the COLDAT dataset by removing and aggregating columns, or
+
+- create my own very simple data frame with the country name and whether or not they were colonized, or
+
+- abandon this variable altogether
+
+To combine the 3 data sets:
+
+- merge or mutate function of some sort to add the conditionality data and the colonization data onto the IMF quota data frame
+
+- change all missing values to zero (because if a value is missing, it is because that loan doesn't exist) – but be really careful doing this to ensure no zeros get put where data should not be missing

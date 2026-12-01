@@ -1,7 +1,7 @@
 ---
 title: "Data Story - Draft"
 author: "Kathleen Boulter"
-format: html
+format: pdf
 ---
 
 # Data Story - *Draft*
@@ -10,7 +10,331 @@ In this project, I am interested in using descriptive statistics to better under
 
 *In the context of the IMF, what is the correlation between voting power and loan conditionality?*
 
+```{r}
+#| message: true
+#| warning: false
+#| include: false
+
+# Library set-up
+
+library(tidyverse)
+library(janitor)
+library(lubridate)
+library(tinytable)
+library(dplyr)
+library(ggplot2)
+```
+
+```{r}
+#| include: false
+
+# Reading in the raw quota data
+
+raw_quota_data <-
+  read.csv("raw_quota_data.csv")
+
+head(raw_quota_data)
+```
+
+```{r}
+#| include: false
+
+# Dropping columns
+
+quota_data <- 
+  select(raw_quota_data, 1, 2)
+
+# Dropping empty rows
+
+quota_data <- quota_data %>%
+  slice(3:195) %>%
+  mutate(across(where(is.character), ~ na_if(trimws(.), ""))) %>%
+  remove_empty("rows")
+
+# Renaming columns
+
+quota_data <-
+  rename(quota_data,
+         country_name = Table.1..Updated.Quota.Formula.Variables.Shares.1.,
+         quota_percent = X)
+
+# Arranging alphabetically
+
+quota_data <-
+  arrange(quota_data, country_name)
+
+# Changing "China 2/" to "China"
+
+quota_data <-
+  quota_data |>
+  mutate(
+    country_name = str_replace_all(country_name, "China 2/", "China")
+  )
+
+head(quota_data)
+```
+
+```{r}
+#| include: false
+
+# Reading in raw conditionality data
+
+raw_conditionality_data <-
+  read.csv("raw_IMF_conditionality_data.csv")
+
+head(raw_conditionality_data)
+```
+
+```{r}
+#| include: false
+
+# Removing columns I don't need
+
+messy_conditionality_data <-
+  select(raw_conditionality_data, 1, 8, 13)
+
+head(messy_conditionality_data)
+```
+
+```{r}
+#| include: false
+
+# Counting total number of conditions
+
+total_conditionality <-
+  count(messy_conditionality_data,
+        Country.Name)
+
+head(total_conditionality)
+```
+
+```{r}
+#| include: false
+
+# Counting the number of each condition type
+
+df_type_original <- 
+  table(messy_conditionality_data$Country.Name,
+        messy_conditionality_data$Condition.Type)
+
+head(df_type_original)
+
+# Counting the number of each policy area
+
+df_policy_area_original <- 
+  table(messy_conditionality_data$Country.Name,
+        messy_conditionality_data$Condition.Policy.Area)
+
+head(df_policy_area_original)
+```
+
+```{r}
+#| include: false
+
+# Changing into tibble format
+
+df_type <- 
+  as_tibble(as.data.frame.matrix(df_type_original), rownames = "country_name")
+
+head(df_type)
+
+df_policy_area <- 
+  as_tibble(as.data.frame.matrix(df_policy_area_original), 
+            rownames = "country_name")
+
+head(df_policy_area)
+
+total_conditionality <-
+  as_tibble(total_conditionality)
+
+head(total_conditionality)
+```
+
+```{r}
+#| include: false
+
+# Changing column names
+
+total_conditionality <-
+  rename(total_conditionality,
+         country_name = Country.Name,
+         total_conditions = n) 
+
+head(total_conditionality)
+
+df_type <-
+  rename(df_type,
+         type_IB = IB,
+         type_PA = PA,
+         type_PC = PC,
+         type_QPC = QPC,
+         type_SB = SB,
+         type_SPC = SPC)
+
+head(df_type)
+
+df_policy_area <-
+  rename(df_policy_area,
+         area_DEB = DEB,
+         area_ENV = ENV,
+         area_EXT = EXT,
+         area_FIN = FIN,
+         area_FP = FP,
+         area_INS = INS,
+         area_LAB = LAB,
+         area_OTH = OTH,
+         area_POV = POV,
+         area_PRI = PRI,
+         area_RTP = RTP,
+         area_SOE = SOE,
+         area_SP = SP)
+
+head(df_policy_area)
+```
+
+```{r}
+#| include: false
+
+# Merging my conditionality data
+
+merged_conditionality <-
+  bind_cols(total_conditionality, df_type, df_policy_area)
+
+# Getting rid of repeated country_name columns
+
+merged_conditionality <-
+  select(merged_conditionality, 1:2, 4:9, 11:23)
+
+# Changing the country_name column
+
+merged_conditionality <-
+  rename(merged_conditionality,
+         country_name = "country_name...1")
+
+head(merged_conditionality)
+```
+
+```{r}
+#| include: false
+
+# Merging with my quota data
+
+test_merge <- quota_data %>%
+  left_join(merged_conditionality, by = "country_name")
+
+# Changing "NA" to 0
+
+test_merge[is.na(test_merge)] <- 0
+
+# Renaming the data frame
+
+df_final <- test_merge
+
+head(df_final)
+```
+
+```{r}
+#| include: false
+
+# Changing the quota_percent column from <chr> to <dbl>
+
+df_final$quota_percent <- as.numeric(df_final$quota_percent)
+
+# Changing the conditions and policy area columns from <dbl> to <int>
+
+df_final <- df_final %>%
+  mutate(across(c(total_conditions, 
+                  type_IB, 
+                  type_PA, 
+                  type_PC, 
+                  type_QPC, 
+                  type_SB, 
+                  type_SPC, 
+                  area_DEB, 
+                  area_ENV, 
+                  area_EXT, 
+                  area_FIN, 
+                  area_FP, 
+                  area_INS, 
+                  area_LAB, 
+                  area_OTH, 
+                  area_POV, 
+                  area_PRI, 
+                  area_RTP, 
+                  area_SOE, 
+                  area_SP), as.integer))
+
+head(df_final)
+```
+
+```{r}
+#| include: false
+
+# Testing if quota_percent adds up to 100
+
+sum(df_final$quota_percent) == 100
+
+# Checking what it actually adds to, to see if the difference actually matters
+
+sum(df_final$quota_percent)
+```
+
+```{r}
+#| include: false
+
+# Testing if total_conditions = the sum of all the condition types
+
+sum(df_final[, 
+             c("type_IB", 
+               "type_PA", 
+               "type_PC", 
+               "type_QPC", 
+               "type_SB", 
+               "type_SPC")], 
+    na.rm = TRUE) ==
+      sum(df_final$total_conditions, na.rm = TRUE)
+
+# Testing if total_conditions = the sum of all the policy areas
+
+sum(df_final[, 
+             c("area_DEB", 
+               "area_ENV", 
+               "area_EXT", 
+               "area_FIN", 
+               "area_FP", 
+               "area_INS", 
+               "area_LAB", 
+               "area_OTH", 
+               "area_POV", 
+               "area_PRI", 
+               "area_RTP", 
+               "area_SOE", 
+               "area_SP")], na.rm = TRUE) ==
+  sum(df_final$total_conditions, na.rm = TRUE)
+
+# Not true - going to check what went wrong
+
+sum(df_final$total_conditions)
+
+sum(df_final[, 
+             c("area_DEB", 
+               "area_ENV", 
+               "area_EXT", 
+               "area_FIN", 
+               "area_FP", 
+               "area_INS", 
+               "area_LAB", 
+               "area_OTH", 
+               "area_POV", 
+               "area_PRI", 
+               "area_RTP", 
+               "area_SOE", 
+               "area_SP")])
+```
+
 ## Framing - what would an answer look like?
+
+Make it clear that this is descriptive data – I pretty much know that there will be a correlation, because voting power is related to the quota and the quota is based on GDP, so countries with lower GDPs tend to have more loans and thus more conditions – so the point is to make clear the
 
 Explain operationalization
 
@@ -28,22 +352,14 @@ Critical perspective on what that means for the data
 
 Explain what I found - that there is a correlation (obviously), but we can think about what this means
 
-Put visualization in:
+Put visualization in: (I'm gonna make it look better I promise)
+
+Ideally my visualization will be interactive also allowing you to look at whether conditions are binding or not
+
+## Visualization
 
 ```{r}
-#| message: false
 
-# Library set-up
-
-library(tidyverse)
-library(janitor)
-library(lubridate)
-library(tinytable)
-library(dplyr)
-library(ggplot2)
-```
-
-```{r}
 # By condition 
 
 ggplot(df_final, aes(x = quota_percent)) +
@@ -74,4 +390,12 @@ ggplot(df_final, aes(x = quota_percent)) +
   )
 ```
 
-Explain what these different conditions
+Explain what these different conditions mean:
+
+This way, we can see that certain types of conditions group together in different areas. For example, we see that yellow dots, referring to SPC type, are concentrated along the x-axis, meaning that many countries do not have this type of condition (because total number of conditions is zero). At the same time, we can see that a number of countries with low IMF quotas do have this type of condition. While I'm not yet able to make the graph interactive, by changing the transparency of different variables, I can also see where variables are concentrated. For example, when I make PC (green) less transparent, I can see that it is also concentrated along the x-axis, but unlike SPC, is not as common in general.
+
+## Conclusion
+
+Discuss the significance of my findings
+
+Discuss what it can and can't answer

@@ -5,3 +5,73 @@ format: html
 ---
 
 # Data Story - *Draft*
+
+In this project, I am interested in using descriptive statistics to better understand the ways in which IMF conditionality is economically imperialist. When countries are lent money from the IMF, they are often subject to a number of mandated domestic policy reforms, which can erode the economic sovereignty of different countries. To study this, I ask:
+
+*In the context of the IMF, what is the correlation between voting power and loan conditionality?*
+
+## Framing - what would an answer look like?
+
+Explain operationalization
+
+Explain actual analysis would look like
+
+Explain substantive significance
+
+## Data and provenance
+
+Explain where the data is from
+
+Critical perspective on what that means for the data
+
+## Findings/visualization
+
+Explain what I found - that there is a correlation (obviously), but we can think about what this means
+
+Put visualization in:
+
+```{r}
+#| message: false
+
+# Library set-up
+
+library(tidyverse)
+library(janitor)
+library(lubridate)
+library(tinytable)
+library(dplyr)
+library(ggplot2)
+```
+
+```{r}
+# By condition 
+
+ggplot(df_final, aes(x = quota_percent)) +
+  geom_jitter(aes(y = type_IB, color = "IB"), 
+              size = 2.5, alpha = 0.3, width = 0.1, height = 0.3) +
+  geom_jitter(aes(y = type_PA, color = "PA"), 
+              size = 2.5, alpha = 0.3, width = 0.1, height = 0.3) +
+  geom_jitter(aes(y = type_PC, color = "PC"), 
+              size = 2.5, alpha = 1, width = 0.1, height = 0.3) +
+  geom_jitter(aes(y = type_QPC, color = "QPC"), 
+              size = 2.5, alpha = 0.3, width = 0.1, height = 0.3) +
+  geom_jitter(aes(y = type_SB, color = "SB"), 
+              size = 2.5, alpha = 0.3, width = 0.1, height = 0.3) +
+  geom_jitter(aes(y = type_SPC, color = "SPC"), 
+              size = 2.5, alpha = 0.3, width = 0.1, height = 0.3) +
+  scale_color_brewer(palette = "Set1") +
+  labs(
+    y = "Total Number of Conditions", 
+    x = "IMF Quota (Percent)", 
+    color = "Condition Type",
+    title = "Number of Conditions by Type and IMF Quota") +
+  coord_cartesian(xlim = c(0, 2)) +
+  theme_minimal(base_size = 10) +
+  theme(
+    panel.grid.minor = element_blank(),
+    panel.grid.major.x = element_blank(),
+    text = element_text(family = "sans")
+  )
+```
+
+Explain what these different conditions

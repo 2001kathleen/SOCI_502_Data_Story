@@ -1,76 +1,407 @@
 ---
-title: "SOCI 502 - Final Data Story"
-subtitle: "IMF Loan Conditionality and Member Quotas"
+title: 'Loan Conditionality and Voting Power in the IMF: An Unequal Relationship'
+subtitle: SOCI 502 - Data Story
+bibliography:
+  - references.bib
+knitr:
+  opts_chunk:
+    dev: ragg_png
 format:
   pdf:
     include-in-header:
       text: |
         \usepackage{xcolor}
+        \definecolor{custompink}{HTML}{B10692}
+        \definecolor{headingcolor}{HTML}{6B3B57}
         \usepackage{sectsty}
-        \definecolor{primary}{HTML}{6B3B57}
-
-        \allsectionsfont{\color{primary}}
-
+        \allsectionsfont{\color{headingcolor}}
+         \addtokomafont{disposition}{\color{headingcolor}}
+        \addtokomafont{title}{\color{headingcolor}}
+        \addtokomafont{subtitle}{\color{headingcolor}}
         \makeatletter
-        \renewcommand{\maketitle}{%
-          \begin{center}
-            {\Huge\bfseries\sffamily\color{primary}\@title\par}
-            \vspace{0.4em}
-            {\Large\sffamily\color{primary}\@subtitle\par}
-          \end{center}
-          \vspace{0.5em} % 
-        }
+        \apptocmd{\@maketitle}{\vspace{-5em}}{}{}
         \makeatother
-mainfont: "Helvetica Neue Light"
-sansfont: "Helvetica Neue Bold"
+    linkcolor: custompink
+    urlcolor: custompink
+    citecolor: custompink
+    headingcolor: headingcolor
+    titlecolor: headingcolor
+sansfont: Helvetica Neue Bold
+mainfont: Helvetica Neue
+monofont: Helvetica Neue Light
+mainfontoptions:
+  - UprightFont = * Light
+  - BoldFont = * Bold
+  - ItalicFont = * Light Italic
+  - BoldItalicFont = * Bold Italic
 ---
 
 Today, very few countries are formally under colonial rule. Theoretically, most countries now have the power to determine their own laws, governance structures, and economic, fiscal, social, and political policies. Yet we know that this is not the case; particularly for countries in the Global South, many of whom were under formal colonial rule until recently, a myriad of economic and political conditions continue to limit national sovereignty. This is economic imperialism: ruling a country through economic rather than explicitly political or military means.
 
-National loans are one of the ways economic imperialism functions. When a country receives a loan from the International Monetary Fund (IMF), in addition to being responsible for interest in most cases, the country is also subject to a number of conditions. Loan conditionality can be binding or non-binding, and can range in levels of interference. For example, conditions could require the sale of certain national corporations, a reduction in spending on health or education, or the creation of a plan to stay on track of repayments; regardless of the condition, the fact remains that they require a country to adapt their national policies to requirements of an external actor. While some conditions seem logical, it is important to consider that the reason why many countries are reliant on loans is because of colonization, which destabilized entire governance systems and economies. It is thus problematic that loan conditionality continues this dynamic.
+National loans are one of the ways economic imperialism functions. When a country receives a loan from the [International Monetary Fund (IMF)](https://www.imf.org/en/home), in addition to being responsible for interest in most cases, the country is also subject to a number of conditions. Loan conditionality can be binding or non-binding, and can range in levels of interference. For example, conditions could require the sale of certain national corporations, a reduction in spending on health or education, or the creation of a plan to stay on track of repayments; regardless of the condition, the fact remains that they require a country to adapt their national policies to requirements of an external actor. While some conditions seem logical, it is important to consider that the reason why many countries are reliant on loans is because of colonization, which destabilized entire governance systems and economies. It is thus problematic that loan conditionality continues this dynamic.
 
-It is equally necessary to understand how loan conditionality is determined, and how decisions are made within the IMF. Each country who is a member has a certain number of votes; however, this number is directly tied to their quota, which is the amount of money they contribute to the fund each year, and is based on the country's GDP. As such,
+It is equally necessary to understand how loan conditionality is determined, and how decisions are made within the IMF. Each country who is a member has a certain number of votes; however, this number is directly and proportionally tied to their quota, which is the amount of money they contribute to the fund each year, and is based on the country's GDP. As such, poorer countries – many of them receivers of loans – have significantly less voting power than richer countries. In other words, the countries that make decisions about loan conditions may not be the ones subjected to them.
 
-loans
-
-explain how the voting and membership quotas work
-
-intro paragraph 2 - topic
-
-Include RQ here
+For my final data story, I took a descriptive statistical approach to exploring the unequal relationship between voting power, expressed through quotas, and loan conditionality. I make no attempts to find unexpected statistical relationships or make breakthrough discoveries; there is nothing really that shocking in the idea that poorer countries, who have lower quotas, likely have more loan conditions than richer countries. Rather, my aim was to make this unequal relationship evident and concrete. My research question is: *in the context of the IMF, what is the correlation between voting power and number and type of loan condition?*
 
 # I. Data
 
-planning/simulation (but not really)/operationalization
+To answer my question, I needed data on three types of variables: voting power, number of loans, and types of loans. Then, I needed to look at the correlation between these variables in order to understand the extent to which an unequal relationship exists. This makes sense for the total number of loan conditions, as there is a clear connection between the number of loan conditions and voting power when thinking through an economic imperialism lens. For types of conditions, this is less obvious; as such, I focused more on thinking about what these loan conditions can tell us about the ways that conditions shape policies. My hypotheses for the correlation between voting power and loan conditions are:
+
+1.  (*Expected hypothesis*). There will be a negative correlation between loan conditions and voting power. This would indicate that poorer countries, who rely on loans, have a lesser ability to make decisions about conditions, which could be understood as a form of economic imperialism.
+
+2.  There will be no correlation between loan conditions and voting power. This would indicate that loans and voting power are distributed at random, and that no unequal relationship exists.
+
+To measure these variables, I use data from two different places. For voting power, I chose to use [quota data directly from the IMF](https://www.imf.org/external/np/fin/quotas/2025/0903.htm), since quota is proportional to voting power, and data on votes was harder to find and was less frequently updated. For loan conditionality, I used [data from the IMF Monitor](https://imfmonitor.org/conditionality/).
 
 ### **IMF Quotas**
 
-what, where, who, how, etc.
+IMF quota data is updated fairly regularly [@imfmembb]. It is published on the IMF website, as is [information on voting power](https://www.imf.org/en/about/executive-board/members-quotas). While there are some small variations between quota and voting power due to the minute amount of votes allotted independent of quota contribution, the difference is extremly small in most cases. Since it is sourced directly from the IMF itself, logically, this data is an accurate representation of IMF quotas. 191 of 195 countries in the world are members.
+
+This data is an accurate representation of voting power, because of the very small discrepancy between voting power and quota. However, while voting power is a good way to measure the ability of countries to make decisions about conditions, issues remain. First, countries with extremely high quotas and voting power may have an influence that can't fully be captured simply in voting power. For example, the United States contributes 17.42% of the IMF's total fund; in practice, this could monopolize some decisions, due to the risk of losing close to 20% of the budget. On the other hand, these outliers could make it seem like voting power has a stronger connection with loan conditions than it does in most cases. Moreover, voting power cannot fully capture the complexity of a country's geopolitical position in relation to other countries. Thus, the relationship in question should not be understood as representative of economic imperialism generally; it is just one aspect.
 
 ### Loan Conditionality
 
-what, where, who, how, etc.
+For loan conditions, I used data from the IMF Monitor [@kentikelenis]. The IMF Monitor is an independent watch group that is not affiliated with the IMF, and the dataset I used is available on the Harvard Dataverse, created by Thomas Stubbs and Alexandros Kentikelenis. They constructed the dataset from IMF Executive Board Minutes, Executive Board Specials, press releases, and Country Reports that they sourced from the IMF's archive. Then, they sorted the data by country, year, and mutually exclusive condition type. Notes on the conditions are also included.
+
+This data is trustworthy primarily for two reason; first, because it was compiled from a group other than the IMF, but using IMF data, and second, because it was compiled for academic purposes. If I had used data directly from the IMF, there would be a risk of inaccuracy due to the politically tense nature of IMF conditionality. Because this data is independently compiled that risk is lower; nevertheless, because it was sourced from the IMF archives, it should still be considered with scrutiny. While it is unlikely that there would be discrepancies in the total number of loans, the language used to describe loan conditions is not neutral; particularly when thinking about condition types, it's necessary to think about how conditions are characterized, and how language may sanitize or obscure the reality of living under these conditions.
 
 ### Cleaning
 
-describe briefly the cleaning script, then include it here
+To clean my data, I first cleaned each dataset separately, then merged them. The IMF quota cleaning was primarily just about fixing issues resulting from a poorly formatted excel file. The conditionality data was formatted much more nicely, but since it was organized as information on each loan, as opposed to information on the total number of loans and types of loans for each country, cleaning was a bit more complicated. The acquisition, cleaning, and testing script is included below.
 
-talk a bit about the cleaning process
+I used tidyverse, janitor, tinytable, dplyr, and ggplot2 for cleaning, testing, and visualizing my data [@tidyverse-2][@janitor-2][@tinytable][@dplyr-2][@ggplot2-2].
+
+```{r}
+#| label: Acquire, clean, and test
+#| message: false
+
+# Library set-up
+
+library(tidyverse)
+library(janitor)
+library(tinytable)
+library(dplyr)
+library(ggplot2)
+
+# Cleaning
+
+# Reading in the raw quota data
+
+raw_quota_data <-
+  read.csv("raw_quota_data.csv")
+
+# Dropping columns
+
+quota_data <- 
+  select(raw_quota_data, 1, 2)
+
+# Dropping empty rows
+
+quota_data <- quota_data %>%
+  slice(3:195) %>%
+  mutate(across(where(is.character), ~ na_if(trimws(.), ""))) %>%
+  remove_empty("rows")
+
+# Renaming columns
+
+quota_data <-
+  rename(quota_data,
+         country_name = Table.1..Updated.Quota.Formula.Variables.Shares.1.,
+         quota_percent = X)
+
+# Arranging alphabetically
+
+quota_data <-
+  arrange(quota_data, country_name)
+
+# Changing "China 2/" to "China"
+
+quota_data <-
+  quota_data |>
+  mutate(
+    country_name = str_replace_all(country_name, "China 2/", "China")
+  )
+
+# Reading in raw conditionality data
+
+raw_conditionality_data <-
+  read.csv("raw_IMF_conditionality_data.csv")
+
+# Removing columns I don't need
+
+messy_conditionality_data <-
+  select(raw_conditionality_data, 1, 8, 13)
+
+# Counting total number of conditions
+
+total_conditionality <-
+  count(messy_conditionality_data,
+        Country.Name)
+
+# Counting the number of each condition type
+
+df_type_original <- 
+  table(messy_conditionality_data$Country.Name,
+        messy_conditionality_data$Condition.Type)
+
+# Counting the number of each policy area
+
+df_policy_area_original <- 
+  table(messy_conditionality_data$Country.Name,
+        messy_conditionality_data$Condition.Policy.Area)
+
+# Changing into tibble format
+
+df_type <- 
+  as_tibble(as.data.frame.matrix(df_type_original), rownames = "country_name")
+
+df_policy_area <- 
+  as_tibble(as.data.frame.matrix(df_policy_area_original), 
+            rownames = "country_name")
+
+total_conditionality <-
+  as_tibble(total_conditionality)
+
+# Changing column names
+
+total_conditionality <-
+  rename(total_conditionality,
+         country_name = Country.Name,
+         total_conditions = n) 
+
+df_type <-
+  rename(df_type,
+         type_IB = IB,
+         type_PA = PA,
+         type_PC = PC,
+         type_QPC = QPC,
+         type_SB = SB,
+         type_SPC = SPC)
+
+df_policy_area <-
+  rename(df_policy_area,
+         area_DEB = DEB,
+         area_ENV = ENV,
+         area_EXT = EXT,
+         area_FIN = FIN,
+         area_FP = FP,
+         area_INS = INS,
+         area_LAB = LAB,
+         area_OTH = OTH,
+         area_POV = POV,
+         area_PRI = PRI,
+         area_RTP = RTP,
+         area_SOE = SOE,
+         area_SP = SP)
+
+# Merging my conditionality data
+
+merged_conditionality <-
+  bind_cols(total_conditionality, df_type, df_policy_area)
+
+# Getting rid of repeated country_name columns
+
+merged_conditionality <-
+  select(merged_conditionality, 1:2, 4:9, 11:23)
+
+# Changing the country_name column
+
+merged_conditionality <-
+  rename(merged_conditionality,
+         country_name = "country_name...1")
+
+# Merging with my quota data
+
+test_merge <- quota_data %>%
+  left_join(merged_conditionality, by = "country_name")
+
+# Changing "NA" to 0
+
+test_merge[is.na(test_merge)] <- 0
+
+# Renaming the data frame
+
+df_final <- test_merge
+
+# Changing the quota_percent column from <chr> to <dbl>
+
+df_final$quota_percent <- as.numeric(df_final$quota_percent)
+
+# Changing the conditions and policy area columns from <dbl> to <int>
+
+df_final <- df_final %>%
+  mutate(across(c(total_conditions, 
+                  type_IB, 
+                  type_PA, 
+                  type_PC, 
+                  type_QPC, 
+                  type_SB, 
+                  type_SPC, 
+                  area_DEB, 
+                  area_ENV, 
+                  area_EXT, 
+                  area_FIN, 
+                  area_FP, 
+                  area_INS, 
+                  area_LAB, 
+                  area_OTH, 
+                  area_POV, 
+                  area_PRI, 
+                  area_RTP, 
+                  area_SOE, 
+                  area_SP), as.integer))
+
+# Testing if quota_percent adds up to 100
+
+sum(df_final$quota_percent) == 100
+
+# Checking what it actually adds to, to see if the difference actually matters
+
+sum(df_final$quota_percent)
+
+# Testing if total_conditions = the sum of all the condition types
+
+sum(df_final[, 
+             c("type_IB", 
+               "type_PA", 
+               "type_PC", 
+               "type_QPC", 
+               "type_SB", 
+               "type_SPC")], 
+    na.rm = TRUE) ==
+  sum(df_final$total_conditions, na.rm = TRUE)
+
+# Testing if total_conditions = the sum of all the policy areas
+
+sum(df_final[, 
+             c("area_DEB", 
+               "area_ENV", 
+               "area_EXT", 
+               "area_FIN", 
+               "area_FP", 
+               "area_INS", 
+               "area_LAB", 
+               "area_OTH", 
+               "area_POV", 
+               "area_PRI", 
+               "area_RTP", 
+               "area_SOE", 
+               "area_SP")], na.rm = TRUE) ==
+  sum(df_final$total_conditions, na.rm = TRUE)
+
+# Not true - going to check what went wrong
+
+sum(df_final$total_conditions)
+
+sum(df_final[, 
+             c("area_DEB", 
+               "area_ENV", 
+               "area_EXT", 
+               "area_FIN", 
+               "area_FP", 
+               "area_INS", 
+               "area_LAB", 
+               "area_OTH", 
+               "area_POV", 
+               "area_PRI", 
+               "area_RTP", 
+               "area_SOE", 
+               "area_SP")])
+```
+
+Since the data I was using was already relatively "clean" – as in, someone had already cleaned it for me – I didn't have to make many decisions that would have been all that consequential. Nonetheless, in choosing to aggregate condition types and focus on the number of conditions rather than the specificities of each condition, information is lost. As a result, it is important to understand the following visualization as representative of general trends, but not necessarily representative of the complexity of individual countries' experiences with IMF debt and the conditions attached.
 
 # II. Visualization
 
-Talk about the chart I chose to make
+To visualize the relationship between IMF loan conditions and quota contributions, I chose to make a scatter plot. I debated whether including condition types was helpful – in the end, I did include them, because the relationship is still apparent in my opinion. In an ideal world, I would have created an interactive graph that could show condition types as well as totals, but in this world, I made do with just the one scatter plot.
 
-Put code here
+The code is below, followed by the visualization. I decided to use a jitter plot to make the connection between the variables a little more obvious. Additionally, I changed the scale of the x-axis, since the vast majority of countries have quotas below 2%, and including the full scale made it hard to see the detail in the area where most countries actually have loans.
 
-Discuss how this communicates my point
+```{r}
+#| fig-align: center
 
-Discuss how it can also communicate information on the kinds of loans
+# By condition 
+
+ggplot(df_final, aes(x = quota_percent)) +
+  geom_jitter(aes(y = type_IB, color = "IB"), 
+              size = 2.5, alpha = 0.3, width = 0.1, height = 0.3) +
+  geom_jitter(aes(y = type_PA, color = "PA"), 
+              size = 2.5, alpha = 0.3, width = 0.1, height = 0.3) +
+  geom_jitter(aes(y = type_PC, color = "PC"), 
+              size = 2.5, alpha = 1, width = 0.1, height = 0.3) +
+  geom_jitter(aes(y = type_QPC, color = "QPC"), 
+              size = 2.5, alpha = 0.3, width = 0.1, height = 0.3) +
+  geom_jitter(aes(y = type_SB, color = "SB"), 
+              size = 2.5, alpha = 0.3, width = 0.1, height = 0.3) +
+  geom_jitter(aes(y = type_SPC, color = "SPC"), 
+              size = 2.5, alpha = 0.3, width = 0.1, height = 0.3) +
+  scale_color_manual(
+    values = c(
+      "IB"  = "#ADD4EE",
+      "PA"  = "#D5E281",
+      "PC"  = "#E6A2DA",  
+      "QPC" = "#0699A0",
+      "SB"  = "#BD7753",
+      "SPC" = "#F9DC9D"
+    )
+  ) +
+  labs(
+    y = "Total Number of Conditions", 
+    x = "IMF Quota (Percent)", 
+    color = "Condition Type",
+    title = "Number of Conditions by Type and IMF Quota") +
+  coord_cartesian(xlim = c(0, 2)) +
+  theme_minimal(base_size = 10, base_family = "Helvetica Neue Light") +
+  theme(
+    panel.grid.minor = element_blank(),
+    panel.grid.major.x = element_blank(),
+    panel.grid = element_blank()
+  )
+```
+
+Clearly, there is a correlation between IMF quota and the number of conditions. At the left end of the x-axis, where quota (and thus voting power) is the lowest, we also see the majority of loan conditions. This demonstrates that loan conditions are negatively correlated with voting power. This is what I expected, and seeing it visually helps to communicate the point more clearly.
+
+We can also think about what types of loans are most common, and which are least common. Below, I've added a table with the definitions found in the IMF Monitor dataset's codebook for each condition type:
+
++-----------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Name                                    | Definition                                                                                                                                                                         |
++=========================================+====================================================================================================================================================================================+
+| Indicative Benchmark (IB)               | Quantifiable *non-binding* macroeconomic targets, such as monetary and credit aggregates, international reserves, fiscal balances, and external borrowing.                         |
++-----------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Prior Actions (PA)                      | Microeconomic *binding* reforms that alter the underlying structure of an economy and/or specify the policy means toward meeting macroeconomic targets and other objectives.       |
++-----------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Performance Criteria (PC)               | Four *binding* economic criteria included in *every* IMF arrangement. Namely, a country must not:                                                                                  |
+|                                         |                                                                                                                                                                                    |
+|                                         | \- Impose or intensify restrictions on payments and transfers for current international transactions                                                                               |
+|                                         |                                                                                                                                                                                    |
+|                                         | \- Introduce or modify multiple currency practices                                                                                                                                 |
+|                                         |                                                                                                                                                                                    |
+|                                         | \- Conclude bilateral payments agreements which are inconsistent with Article VIII                                                                                                 |
+|                                         |                                                                                                                                                                                    |
+|                                         | \- Impose or intensify import restrictions for balance of payments reasons.                                                                                                        |
++-----------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Quantitative Performance Criteria (QPC) | Quantifiable *binding* macroeconomic targets, such as monetary and credit aggregates, international reserves, fiscal balances, and external borrowing.                             |
++-----------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Structural Benchmarks (SB)              | Microeconomic *non-binding* reforms that alter the underlying structure of an economy and/or specify the policy ‘means’ toward meeting macroeconomic targets and other objectives. |
++-----------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Structural Performance Criteria (SPC)   | Microeconomic *binding* reforms that alter the underlying structure of an economy and/or specify the policy means toward meeting macroeconomic targets and other objectives.       |
++-----------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+: Types of IMF conditions.
+
+Looking at this information, and looking at the graph, we can think about how common QPC and SB loan conditions are. These both affect the structure of the economy. It is also interesting to read some of the conditions. Particularly in the case of the SPC conditions, which are required, we can see that in order to receive an IMF loan, countries cannot implement restrictive policies in relation to trade. Thinking about voting power, I wonder how the interests of wealthier countries that rely on the ability to invest and offshore financial capital elsewhere could affect loan decisions.
 
 # III. Discussion
 
-link back to RQ
+To recall, my research question was: *in the context of the IMF, what is the correlation between voting power and number and type of loan condition?*
 
-limitations
+In my visualization, I illustrated the connection between IMF voting power and the number of conditions; lower voting power is correlated with higher numbers of conditions. This was not surprising. It is obvious that poorer countries are more likely to need loans, and if quota contributions are tied to GDP, loan conditions will be negatively correlated with voting power. The contribution of my project was not to find something new; rather, I wanted to illustrate, using data, how just one aspect of economic imperialism can look, concretely. By including a graph that visually illustrates the unequal relationship between wealthy countries who make decisions and poor countries who must accept conditions, alongside the table describing what these conditions look like, I was able to see exactly how economic imperialism works in this specific context.
 
-bring it further
+While I cannot make any big claims, like that I have proven the existence of economic imperialism, or that the IMF is inherently an instrument of neocolonialism, I was able to make a true statement about one of the mechanisms through which economic imperialism could function. I think that there is value in being able to quantify and describe aspects of the world that we believe to be true, but may not know what they actually look like. Going into this project, I knew that the IMF is understood by many to be economically imperialist, and that neocolonialism functions through economic means – after all, that's why I chose the topic. But I also know that these abstract ideas, if not supported by evidence, are politically weak. It is powerful to be able to use data to illustrate a point and make the theoretical real.
+
+### AI Statement
+
+All written work is my own, with no AI used at any stage, including brainstorming, planning, finding data, summarizing ideas, and writing. For coding, most work was my own, but I also used Gemini to help debug code when I was stuck, and to find functions that I could use in cleaning and formatting. All ideas for what cleaning would occur and what formatting options would be used were my own.
+
+# References

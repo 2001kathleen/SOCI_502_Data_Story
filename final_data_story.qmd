@@ -1,12 +1,76 @@
 ---
 title: "SOCI 502 - Final Data Story"
 subtitle: "IMF Loan Conditionality and Member Quotas"
-author: "Kathleen Boulter"
-format: pdf
+format:
+  pdf:
+    include-in-header:
+      text: |
+        \usepackage{xcolor}
+        \usepackage{sectsty}
+        \definecolor{primary}{HTML}{6B3B57}
+
+        \allsectionsfont{\color{primary}}
+
+        \makeatletter
+        \renewcommand{\maketitle}{%
+          \begin{center}
+            {\Huge\bfseries\sffamily\color{primary}\@title\par}
+            \vspace{0.4em}
+            {\Large\sffamily\color{primary}\@subtitle\par}
+          \end{center}
+          \vspace{0.5em} % 
+        }
+        \makeatother
+mainfont: "Helvetica Neue Light"
+sansfont: "Helvetica Neue Bold"
 ---
 
-paragraph 1 - intro on topic
+Today, very few countries are formally under colonial rule. Theoretically, most countries now have the power to determine their own laws, governance structures, and economic, fiscal, social, and political policies. Yet we know that this is not the case; particularly for countries in the Global South, many of whom were under formal colonial rule until recently, a myriad of economic and political conditions continue to limit national sovereignty. This is economic imperialism: ruling a country through economic rather than explicitly political or military means.
+
+National loans are one of the ways economic imperialism functions. When a country receives a loan from the International Monetary Fund (IMF), in addition to being responsible for interest in most cases, the country is also subject to a number of conditions. Loan conditionality can be binding or non-binding, and can range in levels of interference. For example, conditions could require the sale of certain national corporations, a reduction in spending on health or education, or the creation of a plan to stay on track of repayments; regardless of the condition, the fact remains that they require a country to adapt their national policies to requirements of an external actor. While some conditions seem logical, it is important to consider that the reason why many countries are reliant on loans is because of colonization, which destabilized entire governance systems and economies. It is thus problematic that loan conditionality continues this dynamic.
+
+It is equally necessary to understand how loan conditionality is determined, and how decisions are made within the IMF. Each country who is a member has a certain number of votes; however, this number is directly tied to their quota, which is the amount of money they contribute to the fund each year, and is based on the country's GDP. As such,
+
+loans
+
+explain how the voting and membership quotas work
 
 intro paragraph 2 - topic
 
-# I. Data Sources
+Include RQ here
+
+# I. Data
+
+planning/simulation (but not really)/operationalization
+
+### **IMF Quotas**
+
+what, where, who, how, etc.
+
+### Loan Conditionality
+
+what, where, who, how, etc.
+
+### Cleaning
+
+describe briefly the cleaning script, then include it here
+
+talk a bit about the cleaning process
+
+# II. Visualization
+
+Talk about the chart I chose to make
+
+Put code here
+
+Discuss how this communicates my point
+
+Discuss how it can also communicate information on the kinds of loans
+
+# III. Discussion
+
+link back to RQ
+
+limitations
+
+bring it further

@@ -4,7 +4,7 @@ author: "Kathleen Boulter"
 format: pdf
 ---
 
-# Data Story - *Draft*
+Framing/hook of what I'm looking at
 
 In this project, I am interested in using descriptive statistics to better understand the ways in which IMF conditionality is economically imperialist. When countries are lent money from the IMF, they are often subject to a number of mandated domestic policy reforms, which can erode the economic sovereignty of different countries. To study this, I ask:
 
@@ -394,8 +394,12 @@ Explain what these different conditions mean:
 
 This way, we can see that certain types of conditions group together in different areas. For example, we see that yellow dots, referring to SPC type, are concentrated along the x-axis, meaning that many countries do not have this type of condition (because total number of conditions is zero). At the same time, we can see that a number of countries with low IMF quotas do have this type of condition. While I'm not yet able to make the graph interactive, by changing the transparency of different variables, I can also see where variables are concentrated. For example, when I make PC (green) less transparent, I can see that it is also concentrated along the x-axis, but unlike SPC, is not as common in general.
 
+I'll put a more interesting discussion here in the end
+
 ## Conclusion
 
 Discuss the significance of my findings
 
 Discuss what it can and can't answer
+
+What people should take away from this

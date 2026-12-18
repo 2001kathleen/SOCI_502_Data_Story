@@ -1,0 +1,58 @@
+---
+title: "Milestone 3 - Peer Review"
+subtitle: "Reviewing for Keeley Dalton"
+format: pdf
+---
+
+# Biggest strength – *motivation combination graph*
+
+### What it is:
+
+The biggest strength in Keeley's data story so far is a graph showing the combination of motivations for visiting the Harbour Centre. Secretly this is actually 2 graphs, but it works.
+
+On the top of the graph, there's a bar chart showing the frequency of each combination of motivations for visiting. On the bottom of the graph, there's a visual representation of the motivation combination (1 - substance use, 2 - health/harm reduction, 3 - basic needs, 4 - social/other). For each motivation present, a dot is filled in. This means that at a glance you can see the motivation combination without it being super complicated to read.
+
+### Why it works:
+
+This graph has two elements that work super well together both visually, and in relation to the point of the paper.
+
+Visually, it's nice to be able to see the motivation combination without having to read, and it makes it super clear which are most frequent. The graph shows that the most common combination is of all 4 motivations, and the least common is basic needs alone. I think if there was only one of the two types of graphs, or they weren't lined up, it would be more confusing.
+
+In relation to the point of the paper, I think this does a great job of illustrating what I take to be the point of the paper – that people don't just use the Harbour Centre for drugs, illustrating why it needs to exist. By showing the combination of different motivations for visiting alongside the frequency of each motivation combination, two things are illustrated:
+
+1.  People don't just visit the Harbour Centre to use drugs (though that is one of the most common motivations). This could be shown just by the graph on the bottom, but is enhanced by the frequency graph.
+2.  The other reasons for visiting the Harbour Centre are super common. If there was no frequency graph, it could seem like while other reasons for visiting do exist, they are marginal in comparison to drug use (or they might be – you just wouldn't know). The frequency makes the argument that not only do people not just go to the Harbour Centre to use drugs, they do so frequently, and getting rid of it would harm people's health and sense of community.
+
+# Specific, actionable problems
+
+## Problem 1 - intro is too long
+
+### What it is:
+
+The introduction is too long to me. It feels like it takes a while to get to what is actually being studied and why it matters. It's also kind of confusing because there's no connection between the introduction which is just generally about drug use in Victoria and the Harbour Centre, but not much about why people use the Harbour Centre and whether it is under threat.
+
+### How to fix it:
+
+Condense the intro and state explicitly what you are studying and why in the first or second paragraph. Also, I would use fewer citations because it feels unclear so early on.
+
+## Problem 2 – busy graphs
+
+### What it is:
+
+The graph (which I do love) is good because it has a lot of information, but it is also busy and stressful to look at.
+
+### How to fix it:
+
+There's a few things that might help:
+
+- Take up more space on the page, so that there is more room to breathe if that makes sense
+
+- Use colours to distinguish between the different motivation combinations – this might make it feel clearer and less dense, and also add a through-line between the two different graphs
+
+- Take out the number of visits on the side – I don't like this part so I didn't talk about it, I feel like it makes it messy and doesn't really add that much, since you talk about the frequency of combinations anyway (if the combinations are what matters, I don't think the frequency of each motivation is super relevant, since people don't use the services in isolation)
+
+- Take out generally messy things like the grid lines, the numbers of occurrences on top of the bars, too many different font sizes, etc.
+
+## Overall!
+
+Fabulous! Totally on the right track.

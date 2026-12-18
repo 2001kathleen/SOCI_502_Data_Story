@@ -1,0 +1,12 @@
+---
+title: "SOCI 502 - Final Data Story"
+subtitle: "IMF Loan Conditionality and Member Quotas"
+author: "Kathleen Boulter"
+format: pdf
+---
+
+paragraph 1 - intro on topic
+
+intro paragraph 2 - topic
+
+# I. Data Sources
